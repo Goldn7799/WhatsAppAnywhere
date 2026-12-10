@@ -16,6 +16,7 @@
 import type { FullJid, GroupMetadata, WAMessage } from "@whiskeysockets/baileys";
 import chat from "./chat";
 import main from "./main";
+import stickers from "./stickers";
 
 export declare interface chatPreviewT {
   remote: string | FullJid,
@@ -40,6 +41,7 @@ export declare interface databaseFormat {
 
 export default {
   main,
-  chat
+  chat,
+  stickers
 }
 

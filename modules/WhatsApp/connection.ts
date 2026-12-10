@@ -17,9 +17,12 @@ import makeWASocket, { Browsers, DisconnectReason, getContentType, useMultiFileA
 import { Boom } from "@hapi/boom";
 import Databases from "../Databases";
 import QRCode from 'qrcode'
+import CONFIG from "../../CONFIG";
 // import fs from 'fs'
 
 let waSock: WASocket | undefined = undefined
+let isWaLinked = false
+let waQrDataUrl: string | undefined
 
 /**
  * Try To Connect to WhatsApp services using Baileys.
@@ -30,15 +33,21 @@ const tryConnect = async () => {
    * Basic Initial for Baileys.
    */
   const { state, saveCreds } = (await useMultiFileAuthState('./DataStore/WhatsAppState'))
+  isWaLinked = Boolean(state.creds.me?.id)
   const sock: WASocket = makeWASocket({
     auth: state,
     browser: Browsers.macOS('WhatsAppAnywhere')
   })
+  waSock = sock
 
   /**
    * Save WhatsApp Connection State.
    */
-  sock.ev.on('creds.update', saveCreds)
+  sock.ev.on('creds.update', async (creds) => {
+     isWaLinked = Boolean(creds.me?.id ?? state.creds.me?.id)
+    if (isWaLinked) waQrDataUrl = undefined
+    await saveCreds()
+  })
 
   /**
    * Check if Whatsapp Connected, Disconnected and Connecting.
@@ -49,11 +58,19 @@ const tryConnect = async () => {
     if (connection === 'connecting') {
       console.log('Conneting...')
     };
-    if (qr) {
+    if (qr && CONFIG.system.qrTerminal) {
       console.log(await QRCode.toString(qr, { type: 'terminal', small: true }))
+    };
+    if (qr) {
+      const qrDataUrl = await QRCode.toDataURL(qr)
+      if (!isWaLinked) waQrDataUrl = qrDataUrl
     };
     if (connection === 'close') {
       const shouldReconnect = (lastDisconnect?.error as Boom)?.output?.statusCode !== DisconnectReason.loggedOut
+      if (!shouldReconnect) {
+        isWaLinked = false
+        waQrDataUrl = undefined
+      }
       console.log(`Connection Closed Due To ${lastDisconnect?.error}, Reconneting ${shouldReconnect}`)
 
       if (shouldReconnect) {
@@ -63,6 +80,8 @@ const tryConnect = async () => {
         }, 2500);
       };
     } else if (connection === 'open') {
+      isWaLinked = true
+      waQrDataUrl = undefined
       console.log('Opened Connection')
       await sock.sendPresenceUpdate('available')
     };
@@ -89,11 +108,21 @@ const getWaSock = (): WASocket | undefined => {
   return waSock
 }
 
+const getIsWaLinked = (): boolean => {
+  return isWaLinked
+}
+
+const getWaQrDataUrl = (): string | undefined => {
+  return waQrDataUrl
+}
+
 /**
  * Main Connection Function.
  * @public
  */
 export default {
   tryConnect,
-  getWaSock
+  getWaSock,
+  getIsWaLinked,
+  getWaQrDataUrl
 }

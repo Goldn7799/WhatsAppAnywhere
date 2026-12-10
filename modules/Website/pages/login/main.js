@@ -19,6 +19,9 @@ const sock = io()
 
 window.onload = () => {
   const token = localStorage.getItem('token')
+  if (checkLogin) {
+    window.location.replace('./setup')
+  };
   if (token) {
     sock.emit('checkToken', token)
     sock.on('checkToken', (res) => {

@@ -15,7 +15,11 @@
 
 const jidToWaNumber = (jid: string | undefined, formats?: number[] | undefined): string | undefined => {
   if (!jid) return undefined
-  const blockOfNumber = jid.replace('@s.whatsapp.net', '').split('')
+  const [user, server] = jid.split('@')
+  if (server !== 's.whatsapp.net') return undefined
+  const number = user.split(':')[0]
+  if (!/^\d+$/.test(number)) return undefined
+  const blockOfNumber = number.split('')
   const format = formats || [2, 3, 4]
   const cout = [0, 0]
   let waNumber = '+'

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/setup/styles.css">
+  <title>Setup - WhatsAppAnywhere</title>
+</head>
+<body>
+  <main class="setup-page">
+    <header class="brand">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <span>WhatsApp <strong>Anywhere</strong></span>
+    </header>
+
+    <section class="pairing-card" aria-labelledby="page-title">
+      <div class="card-heading">
+        <p class="eyebrow">PENGATURAN AWAL</p>
+        <h1 id="page-title">Hubungkan WhatsApp</h1>
+        <p class="intro">Tautkan akun WhatsApp Anda untuk mulai menggunakan WhatsApp Anywhere.</p>
+      </div>
+
+      <div class="pairing-content">
+        <div class="qr-panel">
+          <div class="qr-frame">
+            <img id="qrCode" alt="QR code untuk menautkan WhatsApp" hidden>
+            <div id="qrPlaceholder" class="qr-placeholder" aria-hidden="true">
+              <span class="loader"></span>
+            </div>
+          </div>
+          <p id="pairingStatus" class="status" role="status" aria-live="polite">Menunggu QR code...</p>
+        </div>
+
+        <div class="instructions">
+          <h2>Cara menautkan perangkat</h2>
+          <ol>
+            <li>Buka WhatsApp di ponsel Anda.</li>
+            <li>
+              <span>Pilih menu perangkat tertaut:</span>
+              <ul>
+                <li><strong>Android:</strong> ketuk <strong>⋮</strong> lalu <strong>Perangkat tertaut</strong>.</li>
+                <li><strong>iPhone:</strong> buka <strong>Pengaturan</strong> lalu <strong>Perangkat tertaut</strong>.</li>
+              </ul>
+            </li>
+            <li>Ketuk <strong>Tautkan perangkat</strong>, lalu pindai QR code di halaman ini.</li>
+          </ol>
+          <p class="tip">Jaga QR code ini tetap privat. QR code dapat berubah jika kedaluwarsa.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/setup/main.js"></script>
+</body>
+</html>

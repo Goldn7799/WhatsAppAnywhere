@@ -14,9 +14,11 @@
  */
 
 import connection from "./connection";
+import sticker from "./sticker";
 
 connection.tryConnect()
 
 export default {
-  connection
+  connection,
+  sticker
 }

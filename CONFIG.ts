@@ -18,5 +18,8 @@ export default {
     dbPath,
     chatHistory: `${dbPath}/chatHistory.json`,
     profilePic: `${dbPath}/profilePic.json`
+  },
+  system: {
+    qrTerminal: false,
   }
 }
